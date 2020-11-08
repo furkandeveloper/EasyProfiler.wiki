@@ -1,5 +1,5 @@
 * [x] PostgreSQL support.
-* [ ] MySQL support.
+* [x] MySQL support.
 * [x] MariaDB support.
 * [x] SQLServer support.
 * [ ] MongoDB support.
