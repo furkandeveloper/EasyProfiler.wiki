@@ -15,5 +15,5 @@ It uses the `ProfilerDbContext` object to store the results.
 * [x] SQL Server
 * [x] PostgreSQL
 * [x] MariaDb
-* [ ] MySQL
+* [x] MySQL
 * [ ] MongoDB
