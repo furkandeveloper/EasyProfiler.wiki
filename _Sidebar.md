@@ -5,6 +5,6 @@ Contents:
 	- [Home](Readme)
 
 - Getting Started
-	- [SQL-Server](Sql Server)
+	- [SQL Server](SQL-Server)
 	- [PostgreSQL](PostgreSQL)
 	- [MariaDb-&-MySQL](MariaDb & MySQL)
