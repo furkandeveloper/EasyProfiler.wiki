@@ -16,5 +16,5 @@ It uses the `ProfilerDbContext` object to store the results.
 * [x] PostgreSQL
 * [x] MariaDb
 * [x] MySQL
-* [ ] MongoDB
+* [x] MongoDB
 * [ ] Firebird
