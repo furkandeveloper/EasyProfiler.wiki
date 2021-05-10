@@ -2,7 +2,7 @@
 Contents:
 
 - Home
-	- [RoadMap](Home)
+	- [Roadmap](Home)
 
 - Getting Started
 	- [SQL Server](SQL-Server)
