@@ -1,4 +1,4 @@
-Welcome to the AutoFilterer wiki!
+Welcome to the EasyProfiler wiki!
 
 Topics:
 - Getting Started
