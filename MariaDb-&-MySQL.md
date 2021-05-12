@@ -1,4 +1,4 @@
-### Sample for MariaDb and MySQL
+### Usage
 Install `EasyProfiler.MariaDb` from [Nuget Package](https://www.nuget.org/packages/EasyProfiler.MariaDb/)
 
 Initilaze `EasyProfilerDbContext` in `Startup.cs` to save the results.
@@ -6,7 +6,25 @@ Initilaze `EasyProfilerDbContext` in `Startup.cs` to save the results.
 ```csharp
 services.AddEasyProfilerDbContext(options =>
 {
-    options.UseMySql(Configuration.GetConnectionString("DefaultConnection"));
+   options.UseMySql(Configuration.GetConnectionString("DefaultConnection"));
+}, options=>
+{
+   options.Resulation = Resulation.HIGH;
+   //options.UseCronExpression = true;
+   //options.CronExpression = "* 1 * * *";
+});
+```
+
+or
+
+```csharp
+services.AddEasyProfilerDbContext(options =>
+{
+   options.UseMySql(Configuration.GetConnectionString("DefaultConnection"));
+}, options=>
+{
+   options.UseCronExpression = true;
+   options.CronExpression = "* 1 * * *";
 });
 ```
 
@@ -27,12 +45,8 @@ Use the `ApplyEasyProfilerMariaDb` extension method for pending migrations.
 #### Sample
 
 ```csharp
-public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ProfilerDbContext profilerDbContext)
+public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 {
-    app.ApplyEasyProfilerMariaDb(profilerDbContext);
+    app.ApplyEasyProfilerMariaDb();
 }
 ```
-
-<hr/>
-
-Run your application and check your db. Must be created `Profiler` entity.
