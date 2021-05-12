@@ -1,4 +1,4 @@
-### Sample for PostgreSQL
+### Usage
 Install `EasyProfiler.PostgreSQL` from [Nuget Package](https://www.nuget.org/packages/EasyProfiler.PostgreSQL/)
 
 Initilaze `EasyProfilerDbContext` in `Startup.cs` to save the results.
@@ -6,7 +6,22 @@ Initilaze `EasyProfilerDbContext` in `Startup.cs` to save the results.
 ```csharp
 services.AddEasyProfilerDbContext(options =>
 {
-    options.UseNpsql(Configuration.GetConnectionString("DefaultConnection"));
+   options.UseNpgsql(Configuration.GetConnectionString("DefaultConnection"));
+}, options=>
+{
+   options.Resulation = Resulation.HIGH;
+});
+```
+or
+
+```csharp
+services.AddEasyProfilerDbContext(options =>
+{
+   options.UseNpgsql(Configuration.GetConnectionString("DefaultConnection"));
+}, options=>
+{
+   options.UseCronExpression = true;
+   options.CronExpression = "* 1 * * *";
 });
 ```
 
@@ -27,12 +42,8 @@ Use the `ApplyEasyProfilerPostgreSQL` extension method for pending migrations.
 #### Sample
 
 ```csharp
-public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ProfilerDbContext profilerDbContext)
+public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 {
-    app.ApplyEasyProfilerPostgreSQL(profilerDbContext);
+    app.ApplyEasyProfilerPostgreSQL();
 }
 ```
-
-<hr/>
-
-Run your application and check your db. Must be created `Profiler` entity.
