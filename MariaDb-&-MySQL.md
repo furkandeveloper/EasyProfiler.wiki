@@ -10,8 +10,6 @@ services.AddEasyProfilerDbContext(options =>
 }, options=>
 {
    options.Resulation = Resulation.HIGH;
-   //options.UseCronExpression = true;
-   //options.CronExpression = "* 1 * * *";
 });
 ```
 
