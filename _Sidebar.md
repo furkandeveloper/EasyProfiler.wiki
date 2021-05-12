@@ -10,3 +10,6 @@ Topics:
 	- [Mongo](Mongo)
 	- [PostgreSQL](PostgreSQL)
 	- [MariaDb & MySQL](MariaDb-&-MySQL)
+
+- Other
+	- [Resulation](Resulation)
