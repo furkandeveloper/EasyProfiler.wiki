@@ -6,7 +6,7 @@ Initilaze `EasyProfilerDbContext` in `Startup.cs` to save the results.
 ```csharp
 services.AddEasyProfilerDbContext(options =>
 {
-   options.UseNpgsql(Configuration.GetConnectionString("DefaultConnection"));
+   options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection"));
 }, options=>
 {
    options.Resulation = Resulation.HIGH;
@@ -18,7 +18,7 @@ or
 ```csharp
 services.AddEasyProfilerDbContext(options =>
 {
-   options.UseNpgsql(Configuration.GetConnectionString("DefaultConnection"));
+   options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection"));
 }, options=>
 {
    options.UseCronExpression = true;
