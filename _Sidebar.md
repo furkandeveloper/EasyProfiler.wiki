@@ -11,5 +11,8 @@ Topics:
 	- [PostgreSQL](PostgreSQL)
 	- [MariaDb & MySQL](MariaDb-&-MySQL)
 
+- Advanced Queries
+	- [Filter](Filter)
+
 - Other
 	- [Resulation](Resulation)
