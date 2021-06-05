@@ -2,7 +2,7 @@ Welcome to the EasyProfiler wiki!
 
 Topics:
 - Getting Started
-	- [Roadmap](Roadmap)
+	- [Roadmap](Backlog)
 	- [LIVE DEMO](https://easy-profiler.herokuapp.com/)
 
 - Databases
