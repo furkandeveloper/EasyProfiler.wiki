@@ -23,9 +23,9 @@ However, these reports must be triggered by the developer.
 The report module will be recurring.
 
 For Example;
-* [ ] Most requested endpoint
-* [ ] Slowest endpoint
-* [ ] Highest endpoint
+* [x] Most requested endpoint
+* [x] Slowest endpoint
+* [x] Highest endpoint
 * [ ] Total Read count
 * [ ] Total insert count
 * [ ] Total update count
