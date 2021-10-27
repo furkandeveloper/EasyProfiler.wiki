@@ -16,3 +16,4 @@ Topics:
 
 - Other
 	- [Resulation](Resulation)
+	- [AspNetCore Built-In Endpoints](AspNetCore-Built-In-Endpoints)
