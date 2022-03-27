@@ -1,10 +1,10 @@
 ### Usage
 Install `EasyProfiler.PostgreSQL` from [Nuget Package](https://www.nuget.org/packages/EasyProfiler.PostgreSQL/)
 
-Initilaze `EasyProfilerDbContext` in `Startup.cs` to save the results.
+Initilaze `EasyProfilerDbContext` in `Program.cs` to save the results.
 #### Sample
 ```csharp
-services.AddEasyProfilerDbContext(options =>
+builder.Services.AddEasyProfilerDbContext(options =>
 {
    options.UseNpgsql(Configuration.GetConnectionString("DefaultConnection"));
 }, options=>
@@ -15,7 +15,7 @@ services.AddEasyProfilerDbContext(options =>
 or
 
 ```csharp
-services.AddEasyProfilerDbContext(options =>
+builder.Services.AddEasyProfilerDbContext(options =>
 {
    options.UseNpgsql(Configuration.GetConnectionString("DefaultConnection"));
 }, options=>
@@ -29,7 +29,7 @@ and `EasyProfilerInterceptor` extensions add for own `DbContext`.
 
 #### Sample
 ```csharp
-services.AddDbContext<SampleDbContext>(options =>
+builder.Services.AddDbContext<SampleDbContext>(options =>
 {
     options.UseNpsql(Configuration.GetConnectionString("DefaultConnection"))
     .AddEasyProfiler(services);
@@ -37,13 +37,12 @@ services.AddDbContext<SampleDbContext>(options =>
 ```
 
 ### Migrations
-Use the `ApplyEasyProfilerPostgreSQL` extension method for pending migrations.
+Use the `MigrateEasyProfiler` extension method for pending migrations.
 
 #### Sample
 
 ```csharp
-public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-{
-    app.ApplyEasyProfilerPostgreSQL();
-}
+var app = builder.Build();
+
+app.MigrateEasyProfiler();
 ```
