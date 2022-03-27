@@ -2,10 +2,10 @@
 
 Install `EasyProfiler.Mongo` from [Nuget Package](https://www.nuget.org/packages/EasyProfiler.Mongo/)
 
-Initilaze `EasyProfilerDbContext` in `Startup.cs` to save the results.
+Initilaze `EasyProfilerDbContext` in `Program.cs` to save the results.
 #### Sample
 ```csharp
-services.AddEasyProfilerDbContext(options =>
+builder.Services.AddEasyProfilerDbContext(options =>
 {
   options.ConnectionString = "mongodb://localhost:27017";
   options.Database = "{yourDatabaseName}";
