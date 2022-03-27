@@ -1,10 +1,10 @@
 ## Usage
 Install `EasyProfiler.SQLServer` from [Nuget Package](https://www.nuget.org/packages/EasyProfiler.SQLServer/)
 
-Initilaze `EasyProfilerDbContext` in `Startup.cs` to save the results.
+Initilaze `EasyProfilerDbContext` in `Program.cs` to save the results.
 #### Sample
 ```csharp
-services.AddEasyProfilerDbContext(options =>
+builder.Services.AddEasyProfilerDbContext(options =>
 {
    options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection"));
 }, options=>
@@ -16,7 +16,7 @@ services.AddEasyProfilerDbContext(options =>
 or
 
 ```csharp
-services.AddEasyProfilerDbContext(options =>
+builder.Services.AddEasyProfilerDbContext(options =>
 {
    options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection"));
 }, options=>
@@ -30,7 +30,7 @@ and `EasyProfilerInterceptor` extensions add for own `DbContext`.
 
 #### Sample
 ```csharp
-services.AddDbContext<OwnDbContext>(options =>
+builder.Services.AddDbContext<OwnDbContext>(options =>
 {
     options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection"))
     .AddEasyProfiler(services);
@@ -38,13 +38,12 @@ services.AddDbContext<OwnDbContext>(options =>
 ```
 
 ### Migrations
-Use the `ApplyEasyProfilerSQLServer` extension method for pending migrations.
+Use the `MigrateEasyProfiler` extension method for pending migrations.
 
 #### Sample
 
 ```csharp
-public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-{
-    app.ApplyEasyProfilerSQLServer();
-}
+var app = builder.Build();
+
+app.MigrateEasyProfiler();
 ```
